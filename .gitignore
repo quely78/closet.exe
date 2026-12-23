@@ -28,11 +28,6 @@ dist-ssr
 .env.*
 !.env.example
 
-# Estado local da Supabase CLI
-supabase/.temp
-supabase/.branches
-supabase/functions/.env
-
 # dados do modelo (ml/)
 ml/data/*
 !ml/data/README.md

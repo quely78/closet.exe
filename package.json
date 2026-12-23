@@ -11,13 +11,12 @@
     "typecheck": "tsc -b",
     "test": "vitest run",
     "test:watch": "vitest",
-    "db:start": "supabase start",
-    "db:reset": "supabase db reset",
-    "db:test": "supabase test db",
-    "db:push": "supabase db push"
+    "db:migrate": "dbmate --env-file .env.local --migrations-dir db/migrations --migrations-table dbmate.schema_migrations --no-dump-schema up",
+    "db:status": "dbmate --env-file .env.local --migrations-dir db/migrations --migrations-table dbmate.schema_migrations status",
+    "db:test": "node db/tests/run.mjs"
   },
   "dependencies": {
-    "@supabase/supabase-js": "^2.120.1",
+    "@neon/neon-js": "^0.10.3",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },
@@ -27,8 +26,8 @@
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.1",
+    "dbmate": "^2.39.0",
     "oxlint": "^1.97.0",
-    "supabase": "^3.7.0",
     "tailwindcss": "^4.3.5",
     "typescript": "~7.0.2",
     "vite": "^8.4.3",

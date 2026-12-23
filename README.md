@@ -14,17 +14,16 @@ closet.exe/
 │   ├── pages/           # telas
 │   ├── hooks/           # ligação entre telas e dados
 │   ├── domain/          # regras de combinação (TS puro)
-│   └── lib/             # Supabase, fotos, clima, MediaPipe
+│   └── lib/             # Neon, fotos, clima, MediaPipe
 ├── ml/                  # modelo próprio de combinação (Python)
 │   ├── notebooks/       # treino no Colab (FashionCLIP + PyTorch)
 │   ├── api/             # API FastAPI que devolve a nota
 │   └── data/            # Polyvore e looks rotulados (fora do Git)
-└── supabase/
-    ├── migrations/      # SQL do banco e RLS
-    ├── tests/database/  # testes do banco (pgTAP)
-    └── functions/       # Edge Functions
+└── db/
+    ├── migrations/      # SQL do banco e RLS (Neon)
+    └── tests/           # testes do banco (pgTAP, num Postgres local)
 ```
 
 ## Tecnologias
 
-React, TypeScript e Vite · Tailwind CSS · Supabase (login, banco e fotos) · Vercel (publicação).
+React, TypeScript e Vite · Tailwind CSS · Neon (login e banco) · Vercel (publicação).
