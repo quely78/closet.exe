@@ -1,0 +1,153 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-rosa: #f7c9d6;
+  --color-rosa-claro: #fbe3ec;
+  --color-vinho: #a63d6e;
+  --color-vinho-claro: #d98ab0;
+  --color-vinho-escuro: #5e1f3d;
+  --color-sombra: #c98aa6;
+  --color-janela: #efe8f2;
+  --color-tinta: #2b2233;
+  --color-tinta-suave: #5a4e66;
+  --color-borda: #6e6280;
+  --color-borda-suave: #b9afc4;
+  --color-linha: #d5cbdd;
+  --color-ok: #2e7d4f;
+  --color-aviso: #9a4a12;
+
+  --font-sans: 'Atkinson Hyperlegible', sans-serif;
+  --font-px: 'Pixelify Sans', monospace;
+}
+
+@layer base {
+  body {
+    background: var(--color-rosa);
+    color: var(--color-tinta);
+    font-family: var(--font-sans);
+    font-size: 15px;
+  }
+
+  :focus-visible {
+    outline: 2px dashed var(--color-vinho);
+    outline-offset: 2px;
+  }
+
+  a:hover {
+    color: var(--color-vinho);
+  }
+}
+
+@layer components {
+  /* Borda em relevo (botão, janela) e borda afundada (campo, visor), no estilo anos 90. */
+  .bv {
+    border: 2px solid;
+    border-color: #fff var(--color-borda) var(--color-borda) #fff;
+  }
+
+  .af {
+    border: 2px solid;
+    border-color: var(--color-borda) #fff #fff var(--color-borda);
+  }
+
+  .btn {
+    font: inherit;
+    color: var(--color-tinta);
+    background: var(--color-janela);
+    border: 2px solid;
+    border-color: #fff var(--color-borda) var(--color-borda) #fff;
+    cursor: pointer;
+  }
+
+  .btn:active {
+    border-color: var(--color-borda) #fff #fff var(--color-borda);
+  }
+
+  .btn:disabled {
+    color: var(--color-tinta-suave);
+    cursor: not-allowed;
+  }
+
+  .btn-primario {
+    display: block;
+    width: 100%;
+    background: var(--color-vinho);
+    color: #fff;
+    border: 2px solid;
+    border-color: var(--color-vinho-claro) var(--color-vinho-escuro) var(--color-vinho-escuro)
+      var(--color-vinho-claro);
+    padding: 12px;
+    font-weight: 700;
+    font-size: 16px;
+    text-align: center;
+    cursor: pointer;
+  }
+
+  .btn-primario:hover {
+    color: #fff;
+  }
+
+  .btn-primario:active {
+    border-color: var(--color-vinho-escuro) var(--color-vinho-claro) var(--color-vinho-claro)
+      var(--color-vinho-escuro);
+  }
+
+  .btn-primario:disabled {
+    opacity: 0.7;
+    cursor: wait;
+  }
+
+  .chip {
+    font-family: var(--font-px);
+    font-size: 15px;
+    padding: 6px 10px;
+    min-height: 36px;
+    cursor: pointer;
+    color: var(--color-tinta);
+    background: #fff;
+    border: 2px solid var(--color-borda);
+  }
+
+  .chip[aria-pressed='true'] {
+    color: #fff;
+    background: var(--color-vinho);
+  }
+
+  .campo {
+    font: inherit;
+    font-weight: 400;
+    width: 100%;
+    min-height: 44px;
+    padding: 9px 10px;
+    background: #fff;
+    color: var(--color-tinta);
+    border: 2px solid;
+    border-color: var(--color-borda) #fff #fff var(--color-borda);
+  }
+
+  .rotulo {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 15px;
+    font-weight: 700;
+  }
+}
+
+.tela {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  background: var(--color-janela);
+}
+
+@media (min-width: 700px) {
+  .tela {
+    max-width: 960px;
+    height: calc(100dvh - 64px);
+    margin: 32px auto;
+    border: 2px solid;
+    border-color: #fff var(--color-borda) var(--color-borda) #fff;
+    box-shadow: 6px 6px 0 var(--color-sombra);
+  }
+}

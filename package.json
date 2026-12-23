@@ -16,6 +16,9 @@
     "db:test": "node db/tests/run.mjs"
   },
   "dependencies": {
+    "@fontsource/atkinson-hyperlegible": "^5.3.1",
+    "@fontsource/pixelify-sans": "^5.3.1",
+    "@mediapipe/tasks-vision": "^1.5.0",
     "@neon/neon-js": "^0.10.3",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
